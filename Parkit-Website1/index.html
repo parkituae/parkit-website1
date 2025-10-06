@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkit - Smart Parking Solutions in Dubai</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-car-side"></i>
+                    <span class="brand-text">Parkit</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#locations" class="nav-link">Locations</a></li>
+                    <li><a href="#reservations" class="nav-link">My Bookings</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Find & Reserve Parking in Dubai</h1>
+                    <p class="hero-subtitle">Real-time parking availability across Dubai's premier locations</p>
+                    <div class="search-container">
+                        <div class="search-bar">
+                            <i class="fas fa-location-dot search-icon"></i>
+                            <select id="locationSelect" aria-label="Choose a parking location">
+                                <option value="">Select a parking location...</option>
+                            </select>
+                            <button class="search-btn" id="enterBtn" title="Enter">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div id="actionPopup" class="action-popup" style="display:none;">
+                            <button class="popup-btn primary" id="popupView">View Layout/Reserve</button>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label">Locations</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">25,000+</span>
+                            <span class="stat-label">Parking Spots</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Availability</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="parking-illustration">
+                        <i class="fas fa-building"></i>
+                        <i class="fas fa-car"></i>
+                        <i class="fas fa-parking"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Locations -->
+        <section id="locations" class="featured-locations">
+            <div class="container">
+                <h2 class="section-title">Featured Parking Locations</h2>
+                <div class="locations-grid" id="locationsGrid">
+                    <!-- Locations will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Parking Details Modal -->
+        <div id="parkingModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Parking Details</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body" id="modalContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservation Modal -->
+        <div id="reservationModal" class="modal">
+            <div class="modal-content reservation-modal">
+                <div class="modal-header">
+                    <h3>Reserve Your Parking Spot</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="reservationForm" class="reservation-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Full Name *</label>
+                                <input type="text" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address *</label>
+                                <input type="email" id="customerEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number *</label>
+                                <input type="tel" id="customerPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleNumber">Vehicle Number *</label>
+                                <input type="text" id="vehicleNumber" placeholder="e.g., ABC-1234" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reservationDate">Date *</label>
+                                <input type="date" id="reservationDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reservationTime">Time *</label>
+                                <input type="time" id="reservationTime" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (Optional)</label>
+                            <textarea id="specialRequests" rows="3" placeholder="Any special requirements or notes..."></textarea>
+                        </div>
+                        <button type="submit" class="reserve-btn">
+                            <i class="fas fa-check"></i>
+                            Reserve Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="paymentModal" class="modal">
+            <div class="modal-content payment-modal">
+                <div class="modal-header">
+                    <h3>Payment Details</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-summary">
+                        <h4>Payment Summary</h4>
+                        <div class="payment-item">
+                            <span>Parking Reservation Fee</span>
+                            <span class="amount">AED 5.00</span>
+                        </div>
+                        <div class="payment-total">
+                            <span><strong>Total Amount</strong></span>
+                            <span class="amount"><strong>AED 5.00</strong></span>
+                        </div>
+                    </div>
+                    
+                    <form id="paymentForm" class="payment-form">
+                        <div class="form-section">
+                            <h4>Card Information</h4>
+                            
+                            <div class="form-group">
+                                <label for="cardType">Card Type *</label>
+                                <select id="cardType" required>
+                                    <option value="">Select card type</option>
+                                    <option value="visa">Visa</option>
+                                    <option value="mastercard">Mastercard</option>
+                                    <option value="amex">American Express</option>
+                                    <option value="discover">Discover</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Expiry Date *</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Cardholder Information</h4>
+                            
+                            <div class="form-group">
+                                <label for="cardholderName">Name on Card *</label>
+                                <input type="text" id="cardholderName" placeholder="John Doe" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billingAddress">Billing Address *</label>
+                                <input type="text" id="billingAddress" placeholder="123 Main Street" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" placeholder="Dubai" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode">Postal Code *</label>
+                                    <input type="text" id="postalCode" placeholder="12345" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <select id="country" required>
+                                    <option value="">Select country</option>
+                                    <option value="AE">United Arab Emirates</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                    <option value="SA">Saudi Arabia</option>
+                                    <option value="KW">Kuwait</option>
+                                    <option value="QA">Qatar</option>
+                                    <option value="BH">Bahrain</option>
+                                    <option value="OM">Oman</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-security">
+                            <div class="security-info">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Your payment information is secure and encrypted</span>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closePaymentModal()">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-credit-card"></i>
+                                Pay AED 5.00
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arrival Confirmation Modal -->
+        <div id="arrivalModal" class="modal">
+            <div class="modal-content arrival-modal">
+                <div class="modal-header">
+                    <h3>Arrival Confirmation</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="arrival-info">
+                        <div class="time-limit-warning">
+                            <i class="fas fa-clock"></i>
+                            <h4>20-Minute Time Limit</h4>
+                            <p>You have <span id="timeRemaining">20:00</span> to arrive at your parking spot.</p>
+                        </div>
+                        
+                        <div class="reservation-details">
+                            <h4>Reservation Details</h4>
+                            <div class="detail-item">
+                                <strong>Location:</strong> <span id="arrivalLocation">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Spot:</strong> <span id="arrivalSpot">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Date & Time:</strong> <span id="arrivalDateTime">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrival-actions">
+                            <button class="btn btn-success" onclick="confirmArrival()">
+                                <i class="fas fa-check-circle"></i>
+                                I Have Arrived
+                            </button>
+                            <button class="btn btn-secondary" onclick="closeArrivalModal()">
+                                <i class="fas fa-times"></i>
+                                Close
+                            </button>
+                        </div>
+                        
+                        <div class="refund-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Your payment will be refunded once you confirm arrival or if the time limit expires.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Reservations Section -->
+        <section id="reservations" class="reservations">
+            <div class="container">
+                <h2 class="section-title">My Reservations</h2>
+                <div id="reservationsList" class="reservations-list">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>No reservations yet</h3>
+                        <p>Book your first parking spot to see your reservations here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+971 4 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@parkit.ae</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Dubai, United Arab Emirates</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-car-side"></i>
+                        <span>Parkit</span>
+                    </div>
+                    <p>Your trusted partner for smart parking solutions across Dubai</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                        <li><a href="#reservations">My Bookings</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Locations</h4>
+                    <ul>
+                        <li><a href="#">Dubai Mall</a></li>
+                        <li><a href="#">Mirdif City Center</a></li>
+                        <li><a href="#">Dubai Hills Mall</a></li>
+                        <li><a href="#">HCT Campuses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Parkit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success/Error Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
